@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Few&Far — unlock candidate time</title>
+<style>
+  :root{
+    --navy: #16233F;
+    --navy-2: #1E2E52;
+    --sky-1: #CFE0F0;
+    --sky-2: #E9F1F8;
+    --ink: #1A2338;
+    --muted: #8B93A0;
+    --line: #E4E8ED;
+    --card: #FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#fff;color:var(--ink);}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .ticker{
+    background:var(--navy);
+    color:#C9D4E6;
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-align:center;
+    padding:7px 12px;
+  }
+  .ticker b{ color:#fff; font-weight:600; }
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 32px;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:Georgia,'Times New Roman',ui-serif,serif;
+    font-size:19px;
+    font-weight:700;
+    color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+  nav{
+    display:flex;
+    gap:26px;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#6B7385;
+  }
+
+  .hero{
+    background:linear-gradient(160deg, var(--sky-1), var(--sky-2));
+    padding:70px 32px 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1180px;
+    margin:0 auto;
+    position:relative;
+  }
+  .hero h1{
+    font-family:Georgia,'Times New Roman',ui-serif,serif;
+    font-weight:400;
+    font-size:clamp(30px,4.4vw,44px);
+    color:var(--navy);
+    max-width:14ch;
+    line-height:1.2;
+    margin:0 0 18px;
+  }
+  .hero p{
+    font-size:15.5px;
+    line-height:1.65;
+    color:#3E4A63;
+    max-width:42ch;
+    margin:0 0 26px;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--navy);
+    color:#fff;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:12px 22px;
+    border-radius:6px;
+    border:none;
+    cursor:pointer;
+  }
+
+  .floaters{
+    position:absolute;
+    right:0; top:0;
+    width:280px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .floater{
+    background:rgba(255,255,255,0.92);
+    border:1px solid rgba(22,35,63,0.1);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:11.5px;
+    line-height:1.5;
+    color:#3E4A63;
+    box-shadow:0 8px 20px rgba(22,35,63,0.08);
+    cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .floater:hover{ transform:translateY(-2px); }
+  .floater-tag{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:9px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin-bottom:6px;
+  }
+  .floater-tag .dot{ width:6px;height:6px;border-radius:50%;background:var(--navy); }
+  .floater-detail{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .25s ease, opacity .2s ease, margin-top .25s ease;
+  }
+  .floater-detail.open{
+    max-height:120px;
+    opacity:1;
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1px dashed var(--line);
+  }
+  .floater-detail a{ color:var(--navy); }
+
+  .strip{
+    padding:44px 32px 30px;
+    text-align:center;
+  }
+  .strip-label{
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:22px;
+  }
+  .logos{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    color:#B9C0CC;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:0.02em;
+  }
+
+  .how{
+    padding:20px 32px 80px;
+    text-align:center;
+  }
+  .how-inner{ max-width:900px; margin:0 auto; }
+  .how h2{
+    font-family:Georgia,'Times New Roman',ui-serif,serif;
+    font-weight:400;
+    font-size:28px;
+    color:var(--navy);
+    margin:0 0 14px;
+  }
+  .how > .how-inner > p{
+    font-size:14.5px;
+    line-height:1.65;
+    color:#5A6478;
+    max-width:56ch;
+    margin:0 auto 44px;
+  }
+
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:22px;
+    text-align:left;
+  }
+  .step{
+    cursor:pointer;
+  }
+  .step-card{
+    background:linear-gradient(160deg, var(--sky-1), var(--sky-2));
+    border-radius:12px;
+    padding:18px;
+    height:200px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    margin-bottom:14px;
+    transition:box-shadow .2s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .step:hover .step-card{ box-shadow:0 10px 26px rgba(22,35,63,0.12); }
+  .mini-card{
+    background:#fff;
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:11px;
+    line-height:1.5;
+    color:#3E4A63;
+    box-shadow:0 6px 16px rgba(22,35,63,0.08);
+  }
+  .mini-tag{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:9px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin-bottom:4px;
+  }
+  .step h3{
+    font-size:17px;
+    font-weight:700;
+    color:var(--navy);
+    margin:0 0 8px;
+  }
+  .step-detail{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    font-size:13px;
+    line-height:1.6;
+    color:#5A6478;
+    transition:max-height .28s ease, opacity .2s ease, margin-top .28s ease;
+  }
+  .step-detail.open{
+    max-height:160px;
+    opacity:1;
+    margin-top:6px;
+  }
+  .step-detail a{ color:var(--navy); }
+  .step-hint{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:10px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .counter{
+    margin-top:36px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--muted);
+    text-align:center;
+  }
+  .counter b{ color:var(--navy); }
+
+  .close{
+    max-width:900px;
+    margin:0 auto;
+    padding:0 32px 80px;
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Few&amp;Far</div>
+  <nav><span>Placements</span><span>Reviews</span><span>Careers</span><span>Contact</span></nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Unlock candidate time, reduce time-to-hire</h1>
+    <p>Few&amp;Far handles the sourcing legwork, speeds up referrals, and wins more offers accepted. Fast, honest recruiting, built for AI start-ups.</p>
+    <a class="btn" href="https://calendly.com/charlie-fletcher-fewandfar/30min" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="strip-label">Currently working with YC-backed teams at</div>
+  <div class="logos">
+    <span>Artificial Societies</span><span>Aglide</span><span>Tekton Dynamics</span>
+  </div>
+</div>
+
+<div class="how">
+  <div class="how-inner">
+    <h2>How we work</h2>
+    <p>Few&amp;Far removes the guesswork from hiring so your team can interview, decide, and close faster, while staying in complete control of every offer. Six signals, click through them.</p>
+    <div class="steps" id="steps"></div>
+    <div class="counter">Signals reviewed: <b id="count">0</b> / 6</div>
+  </div>
+</div>
+
+<div class="close">Reply on LinkedIn if you'd like the source behind any of these, or want to talk through hiring for your team.</div>
+
+<script>
+  const stepData = [
+    {
+      name: "Source",
+      hint: "Referral",
+      mini: "Glyphic — unprompted recommendation",
+      detail: "A founder posted publicly, unprompted, recommending Few&Far to anyone hiring.",
+      link: "https://www.linkedin.com/posts/dneves_if-you-are-hiring-i-cant-recommend-few-share-7437605762023063555-J-jk"
+    },
+    {
+      name: "Retain",
+      hint: "Retention",
+      mini: "causalens — 3 of 3 engineers placed",
+      detail: "Three engineers placed this year alone, all still in seat."
+    },
+    {
+      name: "Place",
+      hint: "Placement",
+      mini: "Portia AI — founding engineering team",
+      detail: "Founding engineering team placed in full, three engineers, working under CEO Emma Burrows."
+    },
+    {
+      name: "Place",
+      hint: "Placement",
+      mini: "Overmind — founding engineer",
+      detail: "Placed the founding engineer at this AI security company."
+    },
+    {
+      name: "Review",
+      hint: "Sentiment",
+      mini: "Google reviews — 5 stars",
+      detail: "Rated 5 stars.",
+      link: "https://www.google.com/search?q=few%26far+recruitment#lrd=0x487604cd9f70496b:0x26167ab33d074c75,1,,,,"
+    },
+    {
+      name: "In progress",
+      hint: "Live",
+      mini: "Artificial Societies — ongoing",
+      detail: "Currently supporting hiring across pre-training, post-training, and simulation roles."
+    }
+  ];
+
+  const stepsEl = document.getElementById('steps');
+  const counter = document.getElementById('count');
+  let reviewed = new Set();
+
+  stepData.forEach((s, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'step';
+
+    const cardWrap = document.createElement('div');
+    cardWrap.className = 'step-card';
+    const mini = document.createElement('div');
+    mini.className = 'mini-card';
+    mini.innerHTML = `<div class="mini-tag">${s.hint}</div>${s.mini}`;
+    cardWrap.appendChild(mini);
+
+    const h3 = document.createElement('h3');
+    h3.textContent = s.name;
+
+    const detail = document.createElement('div');
+    detail.className = 'step-detail';
+    const linkHtml = s.link ? ` <a href="${s.link}" target="_blank" rel="noopener">See source →</a>` : '';
+    detail.innerHTML = `${s.detail}${linkHtml}`;
+
+    wrap.appendChild(cardWrap);
+    wrap.appendChild(h3);
+    wrap.appendChild(detail);
+
+    wrap.addEventListener('click', () => {
+      const isOpen = detail.classList.contains('open');
+      if (!isOpen) {
+        detail.classList.add('open');
+        if (!reviewed.has(i)) {
+          reviewed.add(i);
+          counter.textContent = reviewed.size;
+        }
+      } else {
+        detail.classList.remove('open');
+      }
+    });
+
+    stepsEl.appendChild(wrap);
+  });
+</script>
+</body>
+</html>
